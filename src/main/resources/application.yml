@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: Song-ai-agent
+  profiles:
+    active: local
+  output:
+    ansi:
+      enabled: ALWAYS
+
+logging:
+  charset:
+    console: UTF-8
+    file: UTF-8
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+
+server:
+  port: 8123
+  servlet: # ??Servlet???? ?????context-path??????????????????http://ip:port/context-path/...
+    context-path: /api
+
+  # springdoc-openapi????
+  springdoc:
+    swagger-ui:
+      path: /swagger-ui.html
+      tags-sorter: alpha
+      operations-sorter: alpha
+    api-docs:
+      path: /v3/api-docs
+    group-configs:
+      - group: 'default'
+        paths-to-match: '/**'
+        packages-to-scan: com.xiaominfo.knife4j.demo.web
+  # knife4j???????????????
+  knife4j:
+    enable: true
+    setting:
+      language: zh_cn
